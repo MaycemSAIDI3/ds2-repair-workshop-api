@@ -12,6 +12,8 @@ Backend REST réalisé avec NestJS, TypeScript, MySQL et TypeORM. Il couvre les 
 
 L'API est accessible sur `http://localhost:3000/api`.
 
+Une page de démonstration propre à l'atelier est disponible sur `http://localhost:3000/`.
+
 ## Routes principales
 
 - `POST /auth/register`, `POST /auth/login`, `GET /auth/profile`
