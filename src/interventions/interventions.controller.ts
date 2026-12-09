@@ -1,13 +1,13 @@
 import { Body, Controller, Get, Post, Req, UseGuards } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { IsArray, IsInt, IsString } from 'class-validator';
+import { IsArray, IsInt, IsNotEmpty, IsString } from 'class-validator';
 import { Repository } from 'typeorm';
 import { JwtAuthGuard, Roles, RolesGuard, UserRole } from '../common/auth';
 import { Intervention } from './intervention.entity';
 import { InterventionsService } from './interventions.service';
 class InterventionDto {
   @IsInt() deviceId: number;
-  @IsString() description: string;
+  @IsString() @IsNotEmpty() description: string;
   @IsArray() @IsInt({ each: true }) partIds: number[];
 }
 @Controller('interventions')
