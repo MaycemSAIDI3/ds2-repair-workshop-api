@@ -1,12 +1,12 @@
 import { Body, Controller, Get, Post, Req, UseGuards } from '@nestjs/common';
-import { IsEmail, IsEnum, IsString, MinLength } from 'class-validator';
-import { JwtAuthGuard, Roles, RolesGuard, UserRole } from '../common/auth';
+import { IsEmail, IsEnum, IsOptional, IsString, MinLength } from 'class-validator';
+import { JwtAuthGuard, OptionalJwtAuthGuard, Roles, RolesGuard, UserRole } from '../common/auth';
 import { AuthService } from './auth.service';
 class RegisterDto {
   @IsEmail() email: string;
   @IsString() username: string;
   @MinLength(6) password: string;
-  @IsEnum(UserRole) role?: UserRole;
+  @IsOptional() @IsEnum(UserRole) role?: UserRole;
 }
 class LoginDto {
   @IsEmail() email: string;
@@ -15,7 +15,10 @@ class LoginDto {
 @Controller('auth')
 export class AuthController {
   constructor(private auth: AuthService) {}
-  @Post('register') register(@Body() dto: RegisterDto, @Req() req: any) {
+  @Post('register') @UseGuards(OptionalJwtAuthGuard) register(
+    @Body() dto: RegisterDto,
+    @Req() req: any,
+  ) {
     return this.auth.register(dto, req.user);
   }
   @Post('login') login(@Body() dto: LoginDto) {

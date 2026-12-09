@@ -1,4 +1,9 @@
-import { ConflictException, Injectable, UnauthorizedException } from '@nestjs/common';
+import {
+  ConflictException,
+  ForbiddenException,
+  Injectable,
+  UnauthorizedException,
+} from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import { InjectRepository } from '@nestjs/typeorm';
 import * as bcrypt from 'bcryptjs';
@@ -16,7 +21,7 @@ export class AuthService {
     creator?: User,
   ) {
     if (data.role === UserRole.ADMIN && creator?.role !== UserRole.ADMIN)
-      throw new UnauthorizedException('Only an admin can create another admin.');
+      throw new ForbiddenException('Only an admin can create another admin.');
     if (await this.users.findOne({ where: [{ email: data.email }, { username: data.username }] }))
       throw new ConflictException('Email or username already exists.');
     const user = this.users.create({

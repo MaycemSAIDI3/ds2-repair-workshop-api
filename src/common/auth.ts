@@ -8,6 +8,13 @@ export enum UserRole {
 export const Roles = (...roles: UserRole[]) => SetMetadata('roles', roles);
 @Injectable()
 export class JwtAuthGuard extends AuthGuard('jwt') {}
+/** Lit le token s'il est présent, sans bloquer la requête s'il est absent. */
+@Injectable()
+export class OptionalJwtAuthGuard extends AuthGuard('jwt') {
+  handleRequest(err: any, user: any) {
+    return user || null;
+  }
+}
 @Injectable()
 export class RolesGuard implements CanActivate {
   constructor(private reflector: Reflector) {}
