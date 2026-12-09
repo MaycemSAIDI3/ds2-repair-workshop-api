@@ -1,6 +1,6 @@
-import { Body, Controller, Get, Post, Req, UseGuards } from '@nestjs/common';
+import { Body, Controller, HttpCode, Post, Req, UseGuards } from '@nestjs/common';
 import { IsEmail, IsEnum, IsOptional, IsString, MinLength } from 'class-validator';
-import { JwtAuthGuard, OptionalJwtAuthGuard, Roles, RolesGuard, UserRole } from '../common/auth';
+import { OptionalJwtAuthGuard, UserRole } from '../common/auth';
 import { AuthService } from './auth.service';
 class RegisterDto {
   @IsEmail() email: string;
@@ -21,13 +21,7 @@ export class AuthController {
   ) {
     return this.auth.register(dto, req.user);
   }
-  @Post('login') login(@Body() dto: LoginDto) {
+  @Post('login') @HttpCode(200) login(@Body() dto: LoginDto) {
     return this.auth.login(dto.email, dto.password);
-  }
-  @Get('profile') @UseGuards(JwtAuthGuard, RolesGuard) @Roles(UserRole.ADMIN) profile(
-    @Req() req: any,
-  ) {
-    const { password, ...user } = req.user;
-    return user;
   }
 }
