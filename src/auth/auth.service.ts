@@ -54,7 +54,10 @@ export class AuthService implements OnApplicationBootstrap {
     return { id: saved.id, email: saved.email, username: saved.username, role: saved.role };
   }
   async login(email: string, password: string) {
-    const user = await this.users.findOneBy({ email });
+    const user = await this.users.findOne({
+      where: { email },
+      select: { id: true, role: true, password: true },
+    });
     if (!user || !(await bcrypt.compare(password, user.password)))
       throw new UnauthorizedException('Invalid credentials.');
     return {
